@@ -1,0 +1,10 @@
+seaborn
+matplotlib
+pandas
+numpy
+scikit-learn
+plotly
+nbformat
+scipy
+umap-learn
+kmedoids
