@@ -1,4 +1,4 @@
 notes.txt
 venv/*
 .qodo/*
-_pycache_
+__pycache__/
