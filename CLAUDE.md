@@ -60,7 +60,7 @@ Studies so far (each has its own `CLAUDE.md`):
 3. **Suggestions go in the chat, not in the notebook.** After each step, suggest in the chat what could
    be useful for the analysis, what to watch out for, and what a sensible next step would be.
    When suggesting next steps, also look at the old analysis notebook
-   `archive/old/Massive analyis (images clustering rather than emotions)/02_analysis.ipynb`. It has useful
+   `archive/old/Massive_analyis/02_analysis.ipynb`. It has useful
    elements but also much that is unnecessary: judge each element critically (does it fit the current
    study and its data?) and propose it to the user to **approve or reject**. Implement it only after approval.
 4. **One code cell = one analysis step.**
@@ -79,7 +79,7 @@ Studies so far (each has its own `CLAUDE.md`):
 1. **Build a new `functions.py` from scratch** in the repository root, function by function, as the
    analysis needs them. It is shared by all studies and datasets, so functions must be **flexible**:
    take column names, grouping variables and parameters as arguments instead of hard-coding one dataset.
-2. **The old file is a reference only:** `archive/old/Massive analyis (images clustering rather than emotions)/functions.py`.
+2. **The old file is a reference only:** `archive/old/Massive_analyis/functions.py`.
    You may take ideas and specific values from it. Do not import from it: its functions are often
    overbuilt and needlessly complicated.
 3. **Re-implementing an old function:** keep it as simple as possible, and **before writing it, ask the
