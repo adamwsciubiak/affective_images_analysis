@@ -16,7 +16,7 @@ from types import SimpleNamespace
 import pandas as pd
 from IPython.display import Markdown, display
 
-from functions import deduplicate_images, image_groups
+from archive.old.functions import deduplicate_images, image_groups
 
 RAW_PATH = "data/LAI-GAI_means.csv"
 IMAGES_PATH = "LAI-GAI/media/images"
@@ -85,12 +85,27 @@ SEARCH = dict(
 #   k: candidates = PS >= ps_threshold (the partition replicates on independent families)
 #      and p <= alpha under the family-aware null model; among them, k with the largest silhouette advantage
 #   density-based methods: >= 2 clusters and noise <= max_noise %, among them the largest silhouette
+#   exclude_k: k values that are computed, shown on all plots and in all tables, but are NEVER
+#      chosen as the best k (select_k, plot_k_diagnostics, gap rule, BIC minimum, best_k_report).
+#      k = 2 is excluded because it is only the split by valence (positive vs negative): the
+#      advantage over the pca_permute null model, which preserves the bimodality of valence, is
+#      ~0.01-0.02. [] = no exclusion. Density-based DECISIONS (select_density) choose a
+#      parameter, not k, so they are not affected; best_k_report does not rank density settings
+#      that find an excluded number of clusters.
+#   fallback: what select_k does when NO k meets the rule (PS >= ps_threshold and p <= alpha):
+#      "ps"        the k with the largest PS. PS usually falls with k, so this favors the smallest
+#                  allowed k (with exclude_k=[2]: k = 3);
+#      "advantage" the k with the largest silhouette advantage over the null model among the k
+#                  that beat it (step 2 of the rule without the replicability condition).
+#      Also sets the order of ranks 2, 3, ... in best_k_report.
 RULES = dict(
     ps_threshold=0.8,  # Tibshirani and Walther (2005): 0.8–0.9
     ps_splits=20,      # number of random splits of families into halves
     alpha=0.05,
     n_null=99,         # null datasets; smallest p = 0.01
     max_noise=30,      # % noise
+    exclude_k=[2],     # k never chosen as the best k (see above)
+    fallback="ps",     # "ps" | "advantage" (see above)
 )
 
 
