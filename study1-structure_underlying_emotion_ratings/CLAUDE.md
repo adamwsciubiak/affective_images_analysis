@@ -62,6 +62,18 @@ Proposed in discussion, to be confirmed when implemented:
 - Checks for k-means on nested data: clusters are not just participants, stability under bootstrap
   over **participants** (not rows), k chosen by several criteria.
 
+## If time allows
+
+- **⚠️ MOST IMPORTANT: mark the versions of the same image.** LAI-GAI contains many AI versions of the same scene, and
+  some identical files under different names (also in different studies). They are **ignored for now** (user's decision,
+  2026-12-15). "Non-overlapping image sets" (below) is therefore true for the file names, not for the content.
+  Consequences for this study:
+  - reactions are related not only within a person and an image, but also within a source scene: the real number of
+    independent observations is lower than the number of ratings;
+  - scenes with many versions weigh more in the types of reactions;
+  - a split by studies (e.g. prediction strength) is not a test on new images, so the agreement is overestimated.
+  Full list and the independent subset (S1 AI images + S2): `MOST_IMPORTANT_DECISIONS.md`, point 1.
+
 ## Datasets and notebooks
 
 Study 1 will cover several datasets, one notebook per dataset, all in this folder. Later, a
@@ -96,3 +108,19 @@ It will be built step by step, like the notebooks.
 - Data cleaning: `data/LAI-GAI/exclusion rules.md` documents how the processed files
   (`LAI-GAI_means.csv`, `LAIGAI-human-context.csv`) were cleaned. Use it as a reference for the cleaning
   steps only; the processed files themselves are not used in this study.
+
+## Reminders for Claude
+
+- **⚠️ Stability and the ignored versions of the same image.** Whenever the user starts or discusses a **stability**
+  assessment (split halves, bootstrap, prediction strength, consensus), remind them **before any code is written** that
+  versions of one scene land on both sides of a split, so stability is overestimated. Say what it means for the planned
+  measure and what can be claimed. Details: `MOST_IMPORTANT_DECISIONS.md`, point 1.
+- **⚠️ Comparing the studies S1–S6 (especially important).** Before this step, remind the user that the studies share
+  scenes and identical files, so it is not a replication on new images. Then **analyze critically whether the step is
+  worth doing at all** and give a clear recommendation (do it, do a smaller version, or skip it):
+  1. what exactly would be replicated (other raters? other versions? new images?) and for which pairs of studies;
+  2. which claim in the thesis it would support, and whether that claim is needed;
+  3. the cost (time, code, pages) compared with the other remaining steps;
+  4. the alternatives: only S1 vs S2 (no shared scenes by file name, but only 192 and 144 images), another dataset
+     (cross-dataset validation, really new images), or marking the versions first.
+  In this study it concerns any split of the reactions by study (e.g. prediction strength split by studies).
