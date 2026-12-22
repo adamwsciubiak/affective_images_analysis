@@ -2,3 +2,6 @@ notes.txt
 venv/*
 .qodo/*
 __pycache__/
+# secrets: API keys (never commit)
+.env
+study4-Prompts_Annotation/Robots_in_language2.ipynb

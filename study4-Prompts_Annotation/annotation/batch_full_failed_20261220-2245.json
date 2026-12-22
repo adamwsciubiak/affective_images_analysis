@@ -1,0 +1,11 @@
+{
+  "name": "full",
+  "batch_id": "batch_6b27fe7400cc8190ac5f5bccb114fab6",
+  "input_file_id": "file-MyhuNDpwhkTNs6FHZ5EVjC",
+  "n_requests": 40440,
+  "sent_at": "2026-12-20 17:12",
+  "status": "failed",
+  "errors": [
+    "Unable to reserve batch capacity. Please try again later."
+  ]
+}

@@ -1,0 +1,94 @@
+<mxfile host="65bd71144e">
+    <diagram id="study4" name="Study design">
+        <mxGraphModel dx="883" dy="684" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="800" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;" value="&lt;b&gt;Study design: do texts arouse an LLM as images arouse humans?&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="40" width="1520" x="40" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="data" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f2f2f2;strokeColor=#7f7f7f;strokeWidth=2;fontSize=13;arcSize=10;" value="&lt;b&gt;LAI-GAI dataset&lt;/b&gt;&lt;br&gt;(Behnke et al., 2026)&lt;br&gt;943 images, studies S1–S6&lt;br&gt;↓ exclusions (no prompt, notes,&lt;br&gt;broken encoding, mixed targets)&lt;br&gt;&lt;b&gt;792 AI images&lt;br&gt;674 unique prompts&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="180" width="250" x="20" y="255" as="geometry"/>
+                </mxCell>
+                <mxCell id="prompt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f2f2f2;strokeColor=#7f7f7f;strokeWidth=2;fontSize=13;arcSize=10;" value="&lt;b&gt;Generation prompt&lt;/b&gt;&lt;br&gt;(text describing&lt;br&gt;the image)" vertex="1">
+                    <mxGeometry height="90" width="170" x="300" y="300" as="geometry"/>
+                </mxCell>
+                <mxCell id="gen" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fde3d3;strokeColor=#f47230;strokeWidth=2;fontSize=13;arcSize=10;" value="&lt;b&gt;Image generator&lt;/b&gt;&lt;br&gt;(prompt → image)" vertex="1">
+                    <mxGeometry height="80" width="160" x="530" y="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="image" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fde3d3;strokeColor=#f47230;strokeWidth=2;fontSize=13;arcSize=10;" value="&lt;b&gt;AI-generated image&lt;/b&gt;&lt;br&gt;what the participants saw" vertex="1">
+                    <mxGeometry height="80" width="160" x="720" y="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="people" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fde3d3;strokeColor=#f47230;strokeWidth=2;fontSize=13;arcSize=10;" value="&lt;b&gt;Participants&lt;/b&gt; (S1–S6)&lt;br&gt;rate the &lt;b&gt;image&lt;/b&gt; on&lt;br&gt;6 scales (1–7)" vertex="1">
+                    <mxGeometry height="110" width="200" x="910" y="115" as="geometry"/>
+                </mxCell>
+                <mxCell id="hmean" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fde3d3;strokeColor=#f47230;strokeWidth=2;fontSize=13;arcSize=10;" value="&lt;b&gt;Human mean&lt;/b&gt;&lt;br&gt;per prompt&lt;br&gt;(weighted by raters)" vertex="1">
+                    <mxGeometry height="80" width="170" x="1140" y="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="model" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d6e8fb;strokeColor=#257de0;strokeWidth=2;fontSize=13;arcSize=10;" value="&lt;b&gt;gpt-6-luna&lt;/b&gt;&lt;br&gt;(OpenAI API)&lt;br&gt;temperature 0.5,&lt;br&gt;reasoning off" vertex="1">
+                    <mxGeometry height="90" width="160" x="530" y="470" as="geometry"/>
+                </mxCell>
+                <mxCell id="instr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d6e8fb;strokeColor=#257de0;strokeWidth=2;fontSize=13;arcSize=10;" value="&lt;b&gt;Instructions v5&lt;/b&gt;&lt;br&gt;+ scale definitions&lt;br&gt;shown to the&lt;br&gt;participants" vertex="1">
+                    <mxGeometry height="90" width="160" x="720" y="470" as="geometry"/>
+                </mxCell>
+                <mxCell id="runs" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d6e8fb;strokeColor=#257de0;strokeWidth=2;fontSize=13;arcSize=10;" value="GPT rates the &lt;b&gt;prompt&lt;/b&gt;&lt;br&gt;on the same 6 scales&lt;br&gt;10 runs per scale,&lt;br&gt;each a separate request&lt;br&gt;(40,440 requests)" vertex="1">
+                    <mxGeometry height="120" width="200" x="910" y="455" as="geometry"/>
+                </mxCell>
+                <mxCell id="gmean" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d6e8fb;strokeColor=#257de0;strokeWidth=2;fontSize=13;arcSize=10;" value="&lt;b&gt;GPT mean&lt;/b&gt;&lt;br&gt;per prompt&lt;br&gt;(mean of 10 runs)" vertex="1">
+                    <mxGeometry height="80" width="170" x="1140" y="475" as="geometry"/>
+                </mxCell>
+                <mxCell id="comp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ccf1e9;strokeColor=#00b894;strokeWidth=2;fontSize=13;arcSize=10;align=left;spacingLeft=10;" value="&lt;b&gt;Agreement&lt;/b&gt;&lt;br&gt;659 prompts*&lt;br&gt;&lt;br&gt;&lt;b&gt;RQ1&lt;/b&gt; ranking: Spearman&lt;br&gt;&lt;b&gt;RQ2&lt;/b&gt; categories: kappa&lt;br&gt;&lt;b&gt;RQ3&lt;/b&gt; norms: CCC, MAE,&lt;br&gt;bias vs baselines&lt;br&gt;&lt;b&gt;RQ4&lt;/b&gt; failures: largest&lt;br&gt;errors + their images" vertex="1">
+                    <mxGeometry height="260" width="210" x="1350" y="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="scales" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13;fillColor=none;strokeColor=#bfbfbf;dashed=1;rounded=1;" value="&lt;b&gt;6 unipolar scales, not combined:&lt;/b&gt; Positive · Negative · Aroused · Calm · Approach · Avoid" vertex="1">
+                    <mxGeometry height="90" width="780" x="530" y="300" as="geometry"/>
+                </mxCell>
+                <mxCell id="calib" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff6d6;strokeColor=#d28e05;strokeWidth=2;fontSize=13;arcSize=10;" value="&lt;b&gt;Step 3 – calibration of the instructions&lt;/b&gt; (standard API)&lt;br&gt;5 prompts: positive, negative, neutral, most aroused, calmest&lt;br&gt;versions v1–v5, 10 runs each → &lt;b&gt;v5&lt;/b&gt; chosen (lowest worst-category MAE)&lt;br&gt;*the 5 prompts and 10 versions of their images are excluded from the evaluation" vertex="1">
+                    <mxGeometry height="110" width="580" x="300" y="640" as="geometry"/>
+                </mxCell>
+                <mxCell id="pilot" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff6d6;strokeColor=#d28e05;strokeWidth=2;fontSize=13;arcSize=10;" value="&lt;b&gt;Pilot&lt;/b&gt; (Batch API, 240 requests)&lt;br&gt;2 calibration + 2 new prompts&lt;br&gt;same checks as in the calibration&lt;br&gt;instructions not changed afterwards" vertex="1">
+                    <mxGeometry height="110" width="410" x="900" y="640" as="geometry"/>
+                </mxCell>
+                <mxCell id="e0" edge="1" parent="1" source="data" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#595959;" target="prompt">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="prompt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#595959;" target="gen">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="gen" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#595959;" target="image">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="image" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#595959;" target="people">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="1" source="people" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#595959;" target="hmean">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="1" source="prompt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#595959;" target="model">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" edge="1" parent="1" source="model" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#595959;" target="instr">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7" edge="1" parent="1" source="instr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#595959;" target="runs">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e8" edge="1" parent="1" source="runs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#595959;" target="gmean">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e9" edge="1" parent="1" source="hmean" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#595959;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="comp">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e10" edge="1" parent="1" source="gmean" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#595959;" target="comp">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e11" edge="1" parent="1" source="calib" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#595959;dashed=1;" target="instr">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e12" edge="1" parent="1" source="pilot" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#595959;dashed=1;" target="runs">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

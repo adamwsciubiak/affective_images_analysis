@@ -428,12 +428,7 @@ def plot_embedding(coords: dict[str, pd.DataFrame], datasets: dict[str, pd.DataF
     image_server: base URL from `start_image_server` -> the tooltip also shows the image; None -> a plain
     plotly tooltip without the image.
     """
-    import json
-    import uuid
-
     import plotly.graph_objects as go
-    from IPython.display import HTML, display
-    from plotly.offline import get_plotlyjs_version
     from plotly.subplots import make_subplots
 
     names = list(coords)
@@ -464,6 +459,21 @@ def plot_embedding(coords: dict[str, pd.DataFrame], datasets: dict[str, pd.DataF
     if image_server is None:
         fig.show()
         return
+    show_with_image_tooltip(fig, image_server)
+
+
+def show_with_image_tooltip(fig, image_server: str):
+    """Show a plotly figure whose tooltip is the image of the point and an HTML text.
+
+    Every trace needs customdata with two columns: [image file name, tooltip HTML]; the image is loaded from
+    `image_server` (base URL from `start_image_server`). Used by `plot_embedding`; usable for any plotly figure.
+    """
+    import json
+    import uuid
+
+    from IPython.display import HTML, display
+    from plotly.offline import get_plotlyjs_version
+
     fig.update_traces(hoverinfo="none", hovertemplate=None)  # the custom tooltip replaces plotly's
     cdn = f"https://cdn.plot.ly/plotly-{get_plotlyjs_version()}.min.js"  # used when the server is not running
     html_out = (_TOOLTIP_HTML.replace("__UID__", f"img-plot-{uuid.uuid4().hex}")
